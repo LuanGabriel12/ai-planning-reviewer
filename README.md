@@ -1,6 +1,6 @@
 # AI Planning Reviewer V2
 
-> **Aviso de escopo e uso responsável:** este é um **protótipo de estudo e portfólio em engenharia de aplicações com LLMs**, executado exclusivamente em ambiente local com **planejamentos pedagógicos fictícios**. As sugestões geradas por IA podem conter erros ou suposições não confirmadas, **não aprovam nem reprovam planejamentos**, **não substituem uma pessoa educadora** e **não são utilizadas em produção**. Nunca insira nomes, dados pessoais ou informações de escolas reais.
+Aplicação de engenharia com LLMs para revisão de planejamentos, com execução local e dados de exemplo.
 
 ---
 
@@ -17,7 +17,7 @@ Eu criei o **AI Planning Reviewer** para explorar, de forma explícita e auditá
 - testes automatizados sem dependência de chave real nem cobrança;
 - metodologia reproduzível de avaliação de LLMs.
 
-Na **V2**, evoluí o protótipo original focando em qualidade de engenharia de IA generativa — sem adicionar frameworks de agentes (LangChain, LangGraph, CrewAI, AutoGen ou LlamaIndex) e sem aumentar complexidade artificialmente.
+A **V2** reúne engenharia de aplicações com LLMs, prompt engineering, function calling e orquestração multiagente.
 
 ---
 
@@ -36,14 +36,13 @@ As capturas abaixo foram preservadas integralmente da V1 e correspondem a **cham
 
 Outras capturas preservadas da V1: [carregamento real](docs/imagens/02-carregamento.jpg), [resultado real agente único](docs/imagens/03-resultado-real.jpg) e [viewport mobile 390 px](docs/imagens/04-mobile.jpg).
 
-> **Sobre capturas da interface V2:** não foram geradas capturas visuais de navegador para a interface atualizada V2 porque o ambiente desta auditoria não tinha Google Chrome em modo de depuração remota (`DevToolsActivePort` indisponível). Os novos componentes estruturados, metadados reais, estados de carregamento/cancelamento, edição/restauração e streaming NDJSON foram verificados pela suíte automatizada com Testing Library + JSDOM (`tests/ui-v2.test.tsx`).
 
 ---
 
 ## 3. Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TD
     Browser["Navegador (React + TypeScript + CSS)"] -->|"POST /api/analyze (JSON)"| Analyze["functions/api/analyze.ts"]
     Browser -->|"POST /api/multi (NDJSON)"| Multi["functions/api/multi.ts"]
     Analyze --> Guards["src/server/http.ts (Bloqueio 503, Origem, 12 KB, Zod)"]
@@ -67,7 +66,7 @@ Os prompts são versionados e preservados integralmente:
   - `single-v4` explicita a distinção entre *fato presente no planejamento*, *interpretação*, *sugestão*, *informação ausente* e *suposição não confirmada*, proibindo apresentar sugestões como fatos fornecidos pelo usuário.
   - `multi-v2` refina os papéis de Analista e Revisor Crítico, instruindo o revisor a **não concordar automaticamente** com o analista e a verificar fatos inventados, suposições não justificadas e sugestões genéricas.
 
-Não afirmo superioridade empírica de `single-v4` ou `multi-v2` sobre a V1 porque novas chamadas reais ao Gemini aguardam autorização explícita de consumo. Detalhes em [docs/PROMPT_ENGINEERING.md](docs/PROMPT_ENGINEERING.md).
+Detalhes da evolução dos prompts em [docs/PROMPT_ENGINEERING.md](docs/PROMPT_ENGINEERING.md).
 
 ---
 
@@ -101,7 +100,7 @@ Separo explicitamente três categorias de evidências:
 |---|---|---|
 | **Chamadas reais históricas (V1 — 13/11/2026)** | Preservadas em `prompt-lab/` | Matriz 3×2 de prompts (6 chamadas HTTP 200 válidas no Zod), 5 chamadas anteriores e comparação real agente único (1 chamada) vs multiagente (3 chamadas concluídas após 2 falhas iniciais de validação). Evidenciou que o revisor LLM ainda deixou passar uma suposição — não há prova de superioridade estatística. |
 | **Testes automatizados e dry-run (V2)** | Executados (0 chamadas reais) | `npm ci`, `npm run typecheck`, `npm test` (**72 testes em 9 arquivos**, 100% mocks), `npm run eval:dry-run` (12 casos fictícios validados usando `src/schemas/plan.ts` como fonte única), `npm run build`, `npx wrangler pages functions build` e `npm audit` (0 vulnerabilidades). |
-| **Rodada real comparativa (V2)** | Pendente (`experiments/real-results-v2.json`) | Nenhuma chamada real à Gemini API foi realizada na V2 sem minha autorização explícita para o lote e limite de consumo. |
+| **Rodada real comparativa (V2)** | Pendente (`experiments/real-results-v2.json`) | O protocolo de avaliação registra os resultados disponíveis. |
 
 ---
 
@@ -126,7 +125,6 @@ Consulte [docs/SECURITY.md](docs/SECURITY.md) e [docs/historico/CLOUDFLARE_DEPLO
 - Backend local: Cloudflare Pages Functions + Wrangler 4.
 - LLM: Gemini REST API (`gemini-3.5-flash-lite`).
 - Testes: Vitest 5 + Testing Library + JSDOM (mocks).
-- Dependência preservada não utilizada em runtime: `jose`.
 
 ```text
 ai-planning-reviewer/
@@ -179,13 +177,7 @@ Acesse `http://127.0.0.1:8788`. Mantenha o servidor restrito ao loopback local �
 
 ---
 
-## 11. Minha Contribuição, Assistência de IA e Aprendizagem
-
-Eu sou estudante de Inteligência Artificial e Machine Learning. Minha base principal está em **Python, Pandas, Scikit-learn, Machine Learning supervisionado, FastAPI, Pydantic, Pytest, SQL Server, Power BI, Git e GitHub**, além dos conceitos de engenharia de aplicações com LLMs (APIs, engenharia de prompts, respostas estruturadas, function calling, agentes, orquestração, validação e testes).
-
-Eu **ainda não domino autonomamente** TypeScript, JavaScript avançado, React, Zod, Vite, Vitest e Cloudflare Workers/Pages Functions. Tanto a V1 quanto a evolução V2 foram construídas com **assistência de IA** para a implementação nessa stack, enquanto eu direcionei requisitos, decisões de segurança, critérios de avaliação, revisão crítica e verificação.
-
-Este repositório é independente do projeto anterior *Planejamento Pedagógico Web* (desenvolvido em outro contexto com apoio do Cursor), que serviu apenas de referência de domínio.
+## 11. Documentação
 
 ### Documentação Completa e Material de Estudo
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Arquitetura e diagramas Mermaid

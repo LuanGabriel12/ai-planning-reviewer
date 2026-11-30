@@ -14,7 +14,7 @@ A fronteira principal do sistema é a separação rigorosa entre:
 
 | Camada | Arquivos | Responsabilidade |
 |---|---|---|
-| **Schemas & Contratos** | `src/schemas/plan.ts`, `src/schemas/multi.ts` (+ re-exports em `src/schema.ts`, `src/multi-schema.ts`) | Contratos Zod de entrada, saída do provedor, analista, revisor, argumentos de ferramenta, eventos NDJSON e erros HTTP. |
+| **Schemas & Contratos** | `src/schemas/plan.ts`, `src/schemas/multi.ts` (+ re-export em `src/schema.ts`) | Contratos Zod de entrada, saída do provedor, analista, revisor, argumentos de ferramenta, eventos NDJSON e erros HTTP. |
 | **Prompts Versionados** | `src/prompts/history.ts`, `src/prompts/single.ts`, `src/prompts/agents.ts` (+ `src/prompt.ts`) | Preservação das versões históricas V1–V3/multi-v1 e definições explícitas da V2 (`single-v4`, `multi-v2`). |
 | **Hardening HTTP** | `src/server/http.ts` | Bloqueio de hospedagem (`503`), conferência de origem (`403`), `Content-Type` (`415`), leitura limitada a 12 KB (`413`), cabeçalhos de segurança. |
 | **Cliente Gemini** | `src/server/gemini/client.ts` | Comunicação REST com `gemini-3.5-flash-lite`, limite de 64 KB na resposta, extração segura de JSON ignorando `thought: true`, mapeamento sanitizado de erros HTTP. |

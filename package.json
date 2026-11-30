@@ -12,7 +12,6 @@
     "eval:dry-run": "node experiments/run-evaluation.mjs --mode dry-run"
   },
   "dependencies": {
-    "jose": "^6.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zod": "^4.6.7"

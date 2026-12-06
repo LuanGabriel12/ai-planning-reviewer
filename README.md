@@ -188,3 +188,7 @@ Acesse `http://127.0.0.1:8788`. Mantenha o servidor restrito ao loopback local �
 - [docs/EVALUATION_METHODOLOGY.md](docs/EVALUATION_METHODOLOGY.md) — 12 casos fictícios e rubrica de 8 dimensões
 - [docs/SECURITY.md](docs/SECURITY.md) — Controles locais e limitações de produção
 - [docs/historico/README.md](docs/historico/README.md) — Relatórios históricos preservados da V1
+
+## Licença do código
+
+O código-fonte original de titularidade de Luan Gabriel é disponibilizado sob a [licença MIT](LICENSE). Datasets e materiais de terceiros não estão incluídos; consulte o [escopo da licença](LICENSE-SCOPE.md).

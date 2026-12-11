@@ -1,5 +1,9 @@
 # AI Planning Reviewer V2
 
+**Quick overview (EN).** Local React and TypeScript prototype for reviewing fictional teaching plans with Gemini, Zod, bounded function calling and a multi-agent workflow. V2 documents 72 mock-based tests and a 12-case dry run. Tests do not establish live-model quality, and the comparative live evaluation is pending.
+
+[Evaluation methodology](docs/EVALUATION_METHODOLOGY.md) · [Historical V1 execution](docs/imagens/05-multiagente-real.jpg)
+
 Aplicação de engenharia com LLMs para revisão de planejamentos, com execução local e dados de exemplo.
 
 ---
